@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Substack - Explore</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #f9f9f7;
+      color: #1a1a1a;
+      display: flex;
+    }
+
+    
+    .sidebar {
+      width: 220px;
+      position: fixed;
+      top: 0; left: 0;
+      height: 100vh;
+      background-color: #ffffff;
+      border-right: 1px solid #e0e0e0;
+      padding: 20px 15px;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar-logo {
+      font-family: 'Lora', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ff6600;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .logo-dot {
+      display: inline-block;
+      width: 10px; height: 10px;
+      background-color: #ff6600;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .sidebar-nav { list-style: none; flex: 1; }
+    .sidebar-nav li { margin-bottom: 5px; }
+    .sidebar-nav a {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #444444;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .sidebar-nav a:hover { background-color: #f0f0f0; color: #1a1a1a; }
+    .sidebar-nav a.active { background-color: #fff3eb; color: #ff6600; }
+    .notif-badge {
+      display: inline-block;
+      background-color: #ff6600;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 10px;
+      float: none;
+    }
+    .sidebar-user {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px;
+      border-top: 1px solid #e0e0e0;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #1a1a1a;
+    }
+    .sidebar-user:hover { background-color: #f0f0f0; }
+    .avatar {
+      width: 36px; height: 36px;
+      background-color: #ff6600;
+      color: white; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; flex-shrink: 0;
+    }
+    .avatar-name { font-size: 13px; font-weight: 700; }
+    .avatar-handle { font-size: 11px; color: #888888; }
+
+    
+    .main-content {
+      margin-left: 220px;
+      max-width: 700px;
+      width: 100%;
+      padding: 30px 30px;
+    }
+
+    .page-title {
+      font-family: 'Lora', serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .page-subtitle {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 24px;
+    }
+
+    
+    .search-wrap {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    .search-wrap span {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 25px;
+      font-size: 15px;
+      font-family: 'Nunito', sans-serif;
+      outline: none;
+      background: white;
+    }
+    .search-input:focus { border-color: #ff6600; }
+
+    
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .pill {
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 1.5px solid #e0e0e0;
+      background: white;
+      font-size: 13px;
+      font-weight: 600;
+      color: #444;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+    }
+    .pill:hover { background: #1a1a1a; color: white; border-color: #1a1a1a; }
+    .pill.active { background: #1a1a1a; color: white; border-color: #1a1a1a; }
+
+    
+    .section-heading {
+      font-family: 'Lora', serif;
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .explore-card {
+      background: white;
+      border: 1px solid #e8e8e8;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .explore-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .card-top img {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .card-pub-name { font-size: 14px; font-weight: 700; }
+    .card-category { font-size: 12px; color: #aaa; }
+    .card-desc { font-size: 13px; color: #666; line-height: 1.5; margin-bottom: 14px; }
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-subs { font-size: 12px; color: #aaa; }
+
+    .btn-subscribe {
+      padding: 5px 14px;
+      border: 1.5px solid #cccccc;
+      border-radius: 20px;
+      background: white;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #1a1a1a;
+      font-family: 'Nunito', sans-serif;
+    }
+    .btn-subscribe:hover { background: #1a1a1a; color: white; border-color: #1a1a1a; }
+    .btn-subscribe.subscribed { background: #f0f0f0; color: #888; border-color: #f0f0f0; }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="sidebar-logo"><span class="logo-dot"></span> Substack</div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="explore.html" class="active">🔍 Explore</a></li>
+      <li><a href="activity.html">🔔 Activity <span class="notif-badge">3</span></a></li>
+      <li><a href="chat.html">💬 Chat</a></li>
+      <li><a href="subscriptions.html">📩 Subscriptions</a></li>
+      <li><a href="profile.html">👤 Profile</a></li>
+    </ul>
+    <a href="profile.html" class="sidebar-user">
+      <div class="avatar">JD</div>
+      <div>
+        <span class="avatar-name">Jane Doe</span><br>
+        <span class="avatar-handle">@janedoe</span>
+      </div>
+    </a>
+  </aside>
+
+  <main class="main-content">
+    <h1 class="page-title">Explore</h1>
+    <p class="page-subtitle">Discover new writers and publications</p>
+
+    
+    <div class="search-wrap">
+      <span>🔍</span>
+      <input class="search-input" type="text" placeholder="Search publications, writers, topics…">
+    </div>
+
+    
+    <div class="pills">
+      <button class="pill active" onclick="filterPill(this)">All</button>
+      <button class="pill" onclick="filterPill(this)">Politics</button>
+      <button class="pill" onclick="filterPill(this)">Technology</button>
+      <button class="pill" onclick="filterPill(this)">Finance</button>
+      <button class="pill" onclick="filterPill(this)">Culture</button>
+      <button class="pill" onclick="filterPill(this)">Science</button>
+      <button class="pill" onclick="filterPill(this)">Health</button>
+      <button class="pill" onclick="filterPill(this)">Fiction</button>
+    </div>
+
+    <p class="section-heading">🔥 Trending Publications</p>
+
+    <div class="cards-grid">
+      <div class="explore-card">
+        <div class="card-top">
+          <img src="https://i.pravatar.cc/42?img=11" alt="">
+          <div>
+            <div class="card-pub-name">The Atlantic Daily</div>
+            <div class="card-category">Politics & Culture</div>
+          </div>
+        </div>
+        <div class="card-desc">Long-form journalism on the ideas, politics, and culture that shape America.</div>
+        <div class="card-bottom">
+          <span class="card-subs">128K subscribers</span>
+          <button class="btn-subscribe" onclick="toggleSubscribe(this)">Subscribe</button>
+        </div>
+      </div>
+
+      <div class="explore-card">
+        <div class="card-top">
+          <img src="https://i.pravatar.cc/42?img=22" alt="">
+          <div>
+            <div class="card-pub-name">Money Stuff</div>
+            <div class="card-category">Finance</div>
+          </div>
+        </div>
+        <div class="card-desc">Matt Levine's witty and incisive take on Wall Street and the markets.</div>
+        <div class="card-bottom">
+          <span class="card-subs">320K subscribers</span>
+          <button class="btn-subscribe subscribed" onclick="toggleSubscribe(this)">Subscribed ✓</button>
+        </div>
+      </div>
+
+      <div class="explore-card">
+        <div class="card-top">
+          <img src="https://i.pravatar.cc/42?img=33" alt="">
+          <div>
+            <div class="card-pub-name">Platformer</div>
+            <div class="card-category">Technology</div>
+          </div>
+        </div>
+        <div class="card-desc">Casey Newton's essential guide to the social media industry.</div>
+        <div class="card-bottom">
+          <span class="card-subs">87K subscribers</span>
+          <button class="btn-subscribe" onclick="toggleSubscribe(this)">Subscribe</button>
+        </div>
+      </div>
+
+      <div class="explore-card">
+        <div class="card-top">
+          <img src="https://i.pravatar.cc/42?img=44" alt="">
+          <div>
+            <div class="card-pub-name">Noahpinion</div>
+            <div class="card-category">Economics</div>
+          </div>
+        </div>
+        <div class="card-desc">Noah Smith on economics, technology, and geopolitics.</div>
+        <div class="card-bottom">
+          <span class="card-subs">203K subscribers</span>
+          <button class="btn-subscribe" onclick="toggleSubscribe(this)">Subscribe</button>
+        </div>
+      </div>
+
+      <div class="explore-card">
+        <div class="card-top">
+          <img src="https://i.pravatar.cc/42?img=55" alt="">
+          <div>
+            <div class="card-pub-name">The Honest Broker</div>
+            <div class="card-category">Culture & Music</div>
+          </div>
+        </div>
+        <div class="card-desc">Ted Gioia on music, art, and the creative life.</div>
+        <div class="card-bottom">
+          <span class="card-subs">156K subscribers</span>
+          <button class="btn-subscribe" onclick="toggleSubscribe(this)">Subscribe</button>
+        </div>
+      </div>
+
+      <div class="explore-card">
+        <div class="card-top">
+          <img src="https://i.pravatar.cc/42?img=66" alt="">
+          <div>
+            <div class="card-pub-name">Popular Information</div>
+            <div class="card-category">Politics</div>
+          </div>
+        </div>
+        <div class="card-desc">Accountability journalism for everyone by Judd Legum.</div>
+        <div class="card-bottom">
+          <span class="card-subs">94K subscribers</span>
+          <button class="btn-subscribe subscribed" onclick="toggleSubscribe(this)">Subscribed ✓</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function toggleSubscribe(button) {
+      if (button.classList.contains('subscribed')) {
+        button.classList.remove('subscribed');
+        button.textContent = 'Subscribe';
+      } else {
+        button.classList.add('subscribed');
+        button.textContent = 'Subscribed ✓';
+      }
+    }
+
+    function filterPill(pill) {
+      document.querySelectorAll('.pill').forEach(function(p) {
+        p.classList.remove('active');
+      });
+      pill.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

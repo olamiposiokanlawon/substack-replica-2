@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Substack - Chat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Nunito', sans-serif; background-color: #f9f9f7; color: #1a1a1a; display: flex; }
+    .sidebar { width: 220px; position: fixed; top: 0; left: 0; height: 100vh; background-color: #ffffff; border-right: 1px solid #e0e0e0; padding: 20px 15px; display: flex; flex-direction: column; }
+    .sidebar-logo { font-family: 'Lora', serif; font-size: 22px; font-weight: 700; color: #ff6600; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #e0e0e0; }
+    .logo-dot { display: inline-block; width: 10px; height: 10px; background-color: #ff6600; border-radius: 50%; margin-right: 6px; }
+    .sidebar-nav { list-style: none; flex: 1; }
+    .sidebar-nav li { margin-bottom: 5px; }
+    .sidebar-nav a { display: block; padding: 10px 14px; border-radius: 8px; text-decoration: none; color: #444444; font-size: 15px; font-weight: 600; }
+    .sidebar-nav a:hover { background-color: #f0f0f0; }
+    .sidebar-nav a.active { background-color: #fff3eb; color: #ff6600; }
+    .notif-badge { display: inline-block; background-color: #ff6600; color: white; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 10px; float:none; }
+    .sidebar-user { display: flex; align-items: center; gap: 10px; padding: 12px; border-top: 1px solid #e0e0e0; border-radius: 8px; text-decoration: none; color: #1a1a1a; }
+    .sidebar-user:hover { background-color: #f0f0f0; }
+    .avatar { width: 36px; height: 36px; background-color: #ff6600; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .avatar-name { font-size: 13px; font-weight: 700; }
+    .avatar-handle { font-size: 11px; color: #888888; }
+
+    .chat-area {
+      margin-left: 220px;
+      display: flex;
+      height: 100vh;
+      width: calc(100% - 220px);
+    }
+
+    
+    .thread-list {
+      width: 250px;
+      background: white;
+      border-right: 1px solid #e0e0e0;
+      overflow-y: auto;
+    }
+    .thread-list-header {
+      padding: 20px 16px 14px;
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      font-weight: 700;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .thread {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+    }
+    .thread:hover { background-color: #f9f9f7; }
+    .thread.active { background-color: #fff3eb; }
+    .thread img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .thread-info { flex: 1; overflow: hidden; }
+    .thread-name { font-size: 13px; font-weight: 700; color: #1a1a1a; }
+    .thread-preview { font-size: 12px; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .thread-time { font-size: 11px; color: #aaa; flex-shrink: 0; }
+    .unread-dot { width: 8px; height: 8px; background: #ff6600; border-radius: 50%; flex-shrink: 0; }
+
+    
+    .chat-window {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: white;
+    }
+    .chat-header img { width: 40px; height: 40px; border-radius: 50%; }
+    .chat-header-name { font-weight: 700; font-size: 16px; }
+    .chat-header-sub { font-size: 12px; color: #aaa; }
+
+    
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      background: #f9f9f7;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+  
+    .message {
+      display: flex;
+      gap: 10px;
+      max-width: 75%;
+    }
+    
+    .message.mine {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+    .message img { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; }
+    .msg-avatar-small {
+      width: 30px; height: 30px;
+      background-color: #ff6600;
+      color: white; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; flex-shrink: 0;
+    }
+    .bubble {
+      background: white;
+      border: 1px solid #e8e8e8;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #1a1a1a;
+    }
+    
+    .message.mine .bubble {
+      background: #ff6600;
+      color: white;
+      border-color: #ff6600;
+    }
+    .msg-time { font-size: 11px; color: #aaa; margin-top: 4px; }
+    .message.mine .msg-time { text-align: right; }
+
+    
+    .chat-input-row {
+      padding: 14px 20px;
+      border-top: 1px solid #e0e0e0;
+      background: white;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .chat-input {
+      flex: 1;
+      padding: 10px 16px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 25px;
+      font-size: 14px;
+      font-family: 'Nunito', sans-serif;
+      outline: none;
+    }
+    .chat-input:focus { border-color: #ff6600; }
+    .send-btn {
+      background-color: #ff6600;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px; height: 40px;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .send-btn:hover { background-color: #e55a00; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-logo"><span class="logo-dot"></span> Substack</div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="explore.html">🔍 Explore</a></li>
+      <li><a href="activity.html">🔔 Activity <span class="notif-badge">3</span></a></li>
+      <li><a href="chat.html" class="active">💬 Chat</a></li>
+      <li><a href="subscriptions.html">📩 Subscriptions</a></li>
+      <li><a href="profile.html">👤 Profile</a></li>
+    </ul>
+    <a href="profile.html" class="sidebar-user">
+      <div class="avatar">JD</div>
+      <div><span class="avatar-name">Jane Doe</span><br><span class="avatar-handle">@janedoe</span></div>
+    </a>
+  </aside>
+
+  <div class="chat-area">
+    
+    <div class="thread-list">
+      <div class="thread-list-header">Chat</div>
+
+      <div class="thread active">
+        <img src="https://i.pravatar.cc/38?img=22" alt="">
+        <div class="thread-info">
+          <div class="thread-name">Money Stuff</div>
+          <div class="thread-preview">Thanks for your question...</div>
+        </div>
+        <span class="thread-time">2h</span>
+      </div>
+
+      <div class="thread">
+        <img src="https://i.pravatar.cc/38?img=5" alt="">
+        <div class="thread-info">
+          <div class="thread-name">Platformer</div>
+          <div class="thread-preview">Did you see the X numbers?</div>
+        </div>
+        <span class="thread-time">1d</span>
+        <div class="unread-dot"></div>
+      </div>
+
+      <div class="thread">
+        <img src="https://i.pravatar.cc/38?img=44" alt="">
+        <div class="thread-info">
+          <div class="thread-name">Noahpinion</div>
+          <div class="thread-preview">Great point on policy!</div>
+        </div>
+        <span class="thread-time">3d</span>
+      </div>
+
+      <div class="thread">
+        <img src="https://i.pravatar.cc/38?img=31" alt="">
+        <div class="thread-info">
+          <div class="thread-name">Letters from an American</div>
+          <div class="thread-preview">Thank you for subscribing!</div>
+        </div>
+        <span class="thread-time">5d</span>
+      </div>
+    </div>
+
+    
+    <div class="chat-window">
+      <div class="chat-header">
+        <img src="https://i.pravatar.cc/40?img=22" alt="">
+        <div>
+          <div class="chat-header-name">Money Stuff</div>
+          <div class="chat-header-sub">Matt Levine · Paid subscriber chat</div>
+        </div>
+      </div>
+
+      <div class="messages" id="messages">
+        <div class="message">
+          <img src="https://i.pravatar.cc/30?img=22" alt="">
+          <div>
+            <div class="bubble">Hey! What did you think of today's piece on AI in banking?</div>
+            <div class="msg-time">10:14 AM</div>
+          </div>
+        </div>
+
+        <div class="message mine">
+          <div class="msg-avatar-small">JD</div>
+          <div>
+            <div class="bubble">It was fascinating! Do you think regulators will catch up in time?</div>
+            <div class="msg-time">10:22 AM</div>
+          </div>
+        </div>
+
+        <div class="message">
+          <img src="https://i.pravatar.cc/30?img=22" alt="">
+          <div>
+            <div class="bubble">That's the big question. My sense is they understand the risk but are always 3 years behind.</div>
+            <div class="msg-time">10:30 AM</div>
+          </div>
+        </div>
+
+        <div class="message mine">
+          <div class="msg-avatar-small">JD</div>
+          <div>
+            <div class="bubble">Makes sense. The CFPB seems more aggressive lately though!</div>
+            <div class="msg-time">10:35 AM</div>
+          </div>
+        </div>
+
+        <div class="message">
+          <img src="https://i.pravatar.cc/30?img=22" alt="">
+          <div>
+            <div class="bubble">I'm actually writing a follow-up piece on that. Stay tuned 👀</div>
+            <div class="msg-time">2h ago</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-input-row">
+        <input class="chat-input" id="msgInput" type="text" placeholder="Write a message…">
+        <button class="send-btn" onclick="sendMessage()">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    
+    function sendMessage() {
+      var input = document.getElementById('msgInput');
+      var text = input.value.trim();
+
+      
+      if (text === '') return;
+
+      
+      var now = new Date();
+      var time = now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
+
+    
+      var messages = document.getElementById('messages');
+      messages.innerHTML += `
+        <div class="message mine">
+          <div class="msg-avatar-small">JD</div>
+          <div>
+            <div class="bubble">${text}</div>
+            <div class="msg-time">${time}</div>
+          </div>
+        </div>
+      `;
+
+      
+      input.value = '';
+
+      
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    
+    document.getElementById('msgInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Substack - Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Nunito', sans-serif; background-color: #f9f9f7; color: #1a1a1a; display: flex; }
+    .sidebar { width: 220px; position: fixed; top: 0; left: 0; height: 100vh; background-color: #ffffff; border-right: 1px solid #e0e0e0; padding: 20px 15px; display: flex; flex-direction: column; }
+    .sidebar-logo { font-family: 'Lora', serif; font-size: 22px; font-weight: 700; color: #ff6600; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #e0e0e0; }
+    .logo-dot { display: inline-block; width: 10px; height: 10px; background-color: #ff6600; border-radius: 50%; margin-right: 6px; }
+    .sidebar-nav { list-style: none; flex: 1; }
+    .sidebar-nav li { margin-bottom: 5px; }
+    .sidebar-nav a { display: block; padding: 10px 14px; border-radius: 8px; text-decoration: none; color: #444444; font-size: 15px; font-weight: 600; }
+    .sidebar-nav a:hover { background-color: #f0f0f0; }
+    .sidebar-nav a.active { background-color: #fff3eb; color: #ff6600; }
+    .notif-badge { display: inline-block; background-color: #ff6600; color: white; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 10px; float: right; }
+    .sidebar-user { display: flex; align-items: center; gap: 10px; padding: 12px; border-top: 1px solid #e0e0e0; border-radius: 8px; text-decoration: none; color: #1a1a1a; }
+    .sidebar-user:hover { background-color: #f0f0f0; }
+    .avatar { width: 36px; height: 36px; background-color: #ff6600; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .avatar-name { font-size: 13px; font-weight: 700; }
+    .avatar-handle { font-size: 11px; color: #888888; }
+    .main-content { margin-left: 220px; max-width: 650px; width: 100%; padding-bottom: 60px; }
+
+    /* Profile banner - the coloured bar at the top */
+    .profile-banner {
+      height: 130px;
+      background: linear-gradient(to right, #ff6600, #ff9944);
+    }
+
+    /* Profile info section below the banner */
+    .profile-info {
+      padding: 0 30px 24px;
+      border-bottom: 1px solid #e0e0e0;
+      background: white;
+    }
+
+    /* Row with big avatar + Edit button */
+    .profile-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 14px;
+    }
+
+    /* Big profile picture circle */
+    .big-avatar {
+      width: 80px; height: 80px;
+      background-color: #ff6600;
+      color: white;
+      border-radius: 50%;
+      font-size: 28px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* border creates white ring around avatar */
+      border: 4px solid white;
+      /* margin-top: negative pulls it up over the banner */
+      margin-top: -40px;
+    }
+
+    .btn-edit {
+      padding: 8px 18px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 20px;
+      background: white;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+    }
+    .btn-edit:hover { background: #f0f0f0; }
+
+    .profile-name {
+      font-family: 'Lora', serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .profile-handle { font-size: 14px; color: #aaa; margin-bottom: 10px; }
+    .profile-bio { font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 14px; }
+
+    /* Stats row: followers, following, etc */
+    .stats-row {
+      display: flex;
+      gap: 24px;
+    }
+    .stat { text-align: center; }
+    .stat-number { font-size: 18px; font-weight: 700; color: #1a1a1a; }
+    .stat-label { font-size: 12px; color: #aaa; }
+
+    /* Tabs below profile info */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #e0e0e0;
+      padding: 0 30px;
+      background: white;
+    }
+    .tab {
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #888;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+    }
+    .tab:hover { color: #1a1a1a; }
+    .tab.active { color: #1a1a1a; border-bottom-color: #1a1a1a; }
+
+    /* Notes / Posts list */
+    .notes-list { padding: 0 30px; background: white; }
+
+    .note-item {
+      padding: 20px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .note-date { font-size: 12px; color: #aaa; margin-bottom: 8px; }
+    .note-text { font-size: 15px; line-height: 1.65; color: #333; }
+    .note-actions { display: flex; gap: 14px; margin-top: 12px; }
+    .note-btn {
+      padding: 4px 10px;
+      background: none;
+      border: none;
+      border-radius: 20px;
+      font-size: 13px;
+      color: #888;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+    }
+    .note-btn:hover { background: #f5f5f5; color: #1a1a1a; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-logo"><span class="logo-dot"></span> Substack</div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="explore.html">🔍 Explore</a></li>
+      <li><a href="activity.html">🔔 Activity <span class="notif-badge">3</span></a></li>
+      <li><a href="chat.html">💬 Chat</a></li>
+      <li><a href="subscriptions.html">📩 Subscriptions</a></li>
+      <li><a href="profile.html" class="active">👤 Profile</a></li>
+    </ul>
+    <a href="profile.html" class="sidebar-user">
+      <div class="avatar">JD</div>
+      <div><span class="avatar-name">Jane Doe</span><br><span class="avatar-handle">@janedoe</span></div>
+    </a>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- Orange banner at top -->
+    <div class="profile-banner"></div>
+
+    <!-- Profile info -->
+    <div class="profile-info">
+      <div class="profile-top-row">
+        <div class="big-avatar">JD</div>
+        <button class="btn-edit">Edit profile</button>
+      </div>
+      <div class="profile-name">Jane Doe</div>
+      <div class="profile-handle">@janedoe</div>
+      <div class="profile-bio">
+        Reader, thinker, occasional writer. Interested in technology, politics, and the weird ways the two intersect. Based in New York.
+      </div>
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-number">8</div>
+          <div class="stat-label">Subscriptions</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">142</div>
+          <div class="stat-label">Followers</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">67</div>
+          <div class="stat-label">Following</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">1,200</div>
+          <div class="stat-label">Likes given</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab navigation -->
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab(this)">Notes</button>
+      <button class="tab" onclick="switchTab(this)">Likes</button>
+      <button class="tab" onclick="switchTab(this)">Bookmarks</button>
+    </div>
+
+    <!-- Notes list -->
+    <div class="notes-list">
+
+      <div class="note-item">
+        <div class="note-date">Note · Mar 6, 2026</div>
+        <div class="note-text">
+          The slow but inevitable consolidation of the creator economy is something no one seems to be talking about. Substack acquires, Patreon pivots, YouTube raises its cut. Eventually there are 3 platforms and they all look the same.
+        </div>
+        <div class="note-actions">
+          <button class="note-btn">♡ 32</button>
+          <button class="note-btn">💬 7</button>
+          <button class="note-btn">↗ Share</button>
+        </div>
+      </div>
+
+      <div class="note-item">
+        <div class="note-date">Note · Mar 3, 2026</div>
+        <div class="note-text">
+          Hot take: the best journalism of the past decade hasn't come from newspapers. It's come from obsessive individuals who couldn't get published elsewhere and turned to newsletters. The gatekeeping failed us. The internet fixed it.
+        </div>
+        <div class="note-actions">
+          <button class="note-btn">♡ 89</button>
+          <button class="note-btn">💬 21</button>
+          <button class="note-btn">↗ Share</button>
+        </div>
+      </div>
+
+      <div class="note-item">
+        <div class="note-date">Note · Feb 28, 2026</div>
+        <div class="note-text">
+          Just finished <em>The Righteous Mind</em> by Jonathan Haidt for the third time. Different book every time depending on where you are in life. Highly recommend for anyone trying to understand why people with different values just can't seem to understand each other.
+        </div>
+        <div class="note-actions">
+          <button class="note-btn">♡ 44</button>
+          <button class="note-btn">💬 5</button>
+          <button class="note-btn">↗ Share</button>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    function switchTab(clickedTab) {
+      document.querySelectorAll('.tab').forEach(function(tab) {
+        tab.classList.remove('active');
+      });
+      clickedTab.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

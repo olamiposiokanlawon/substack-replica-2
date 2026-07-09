@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Substack - Subscriptions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Nunito', sans-serif; background-color: #f9f9f7; color: #1a1a1a; display: flex; }
+    .sidebar { width: 220px; position: fixed; top: 0; left: 0; height: 100vh; background-color: #ffffff; border-right: 1px solid #e0e0e0; padding: 20px 15px; display: flex; flex-direction: column; }
+    .sidebar-logo { font-family: 'Lora', serif; font-size: 22px; font-weight: 700; color: #ff6600; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #e0e0e0; }
+    .logo-dot { display: inline-block; width: 10px; height: 10px; background-color: #ff6600; border-radius: 50%; margin-right: 6px; }
+    .sidebar-nav { list-style: none; flex: 1; }
+    .sidebar-nav li { margin-bottom: 5px; }
+    .sidebar-nav a { display: block; padding: 10px 14px; border-radius: 8px; text-decoration: none; color: #444444; font-size: 15px; font-weight: 600; }
+    .sidebar-nav a:hover { background-color: #f0f0f0; }
+    .sidebar-nav a.active { background-color: #fff3eb; color: #ff6600; }
+    .notif-badge { display: inline-block; background-color: #ff6600; color: white; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 10px; float: right; }
+    .sidebar-user { display: flex; align-items: center; gap: 10px; padding: 12px; border-top: 1px solid #e0e0e0; border-radius: 8px; text-decoration: none; color: #1a1a1a; }
+    .sidebar-user:hover { background-color: #f0f0f0; }
+    .avatar { width: 36px; height: 36px; background-color: #ff6600; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .avatar-name { font-size: 13px; font-weight: 700; }
+    .avatar-handle { font-size: 11px; color: #888888; }
+    .main-content { margin-left: 220px; max-width: 650px; width: 100%; padding: 30px 30px; }
+    .page-title { font-family: 'Lora', serif; font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    .page-subtitle { font-size: 14px; color: #888; margin-bottom: 24px; }
+
+    /* Subscription card */
+    .sub-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      background: white;
+      border: 1px solid #e8e8e8;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .sub-card img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .sub-info { flex: 1; }
+    .sub-name { font-size: 15px; font-weight: 700; color: #1a1a1a; margin-bottom: 3px; }
+    .sub-desc { font-size: 13px; color: #666; line-height: 1.4; }
+    .sub-since { font-size: 12px; color: #aaa; margin-top: 3px; }
+    .sub-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+
+    /* Paid / Free badge */
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+    .badge.paid { background-color: #fff3eb; color: #ff6600; }
+    .badge.free { background-color: #f0f0f0; color: #888; }
+
+    .btn-manage {
+      padding: 5px 14px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 20px;
+      background: white;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      color: #1a1a1a;
+    }
+    .btn-manage:hover { background: #f0f0f0; }
+    .btn-upgrade {
+      padding: 5px 14px;
+      border: 1.5px solid #ff6600;
+      border-radius: 20px;
+      background: white;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      color: #ff6600;
+    }
+    .btn-upgrade:hover { background: #ff6600; color: white; }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #aaa;
+      margin: 22px 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-logo"><span class="logo-dot"></span> Substack</div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="explore.html">🔍 Explore</a></li>
+      <li><a href="activity.html">🔔 Activity <span class="notif-badge">3</span></a></li>
+      <li><a href="chat.html">💬 Chat</a></li>
+      <li><a href="subscriptions.html" class="active">📩 Subscriptions</a></li>
+      <li><a href="profile.html">👤 Profile</a></li>
+    </ul>
+    <a href="profile.html" class="sidebar-user">
+      <div class="avatar">JD</div>
+      <div><span class="avatar-name">Jane Doe</span><br><span class="avatar-handle">@janedoe</span></div>
+    </a>
+  </aside>
+
+  <main class="main-content">
+    <h1 class="page-title">Subscriptions</h1>
+    <p class="page-subtitle">Managing 8 subscriptions · 3 paid</p>
+
+    <p class="section-label">Paid Subscriptions</p>
+
+    <div class="sub-card">
+      <img src="https://i.pravatar.cc/52?img=22" alt="Money Stuff">
+      <div class="sub-info">
+        <div class="sub-name">Money Stuff</div>
+        <div class="sub-desc">Matt Levine's daily Wall Street newsletter. Smart, funny, essential.</div>
+        <div class="sub-since">Subscribed since Jan 2025 · Renews Mar 2027</div>
+      </div>
+      <div class="sub-right">
+        <span class="badge paid">Paid · $10/mo</span>
+        <button class="btn-manage">Manage</button>
+      </div>
+    </div>
+
+    <div class="sub-card">
+      <img src="https://i.pravatar.cc/52?img=31" alt="Letters">
+      <div class="sub-info">
+        <div class="sub-name">Letters from an American</div>
+        <div class="sub-desc">Heather Cox Richardson on American history and politics, every day.</div>
+        <div class="sub-since">Subscribed since Aug 2024 · Renews Aug 2026</div>
+      </div>
+      <div class="sub-right">
+        <span class="badge paid">Paid · $7/mo</span>
+        <button class="btn-manage">Manage</button>
+      </div>
+    </div>
+
+    <div class="sub-card">
+      <img src="https://i.pravatar.cc/52?img=66" alt="Popular Information">
+      <div class="sub-info">
+        <div class="sub-name">Popular Information</div>
+        <div class="sub-desc">Accountability journalism for everyone by Judd Legum.</div>
+        <div class="sub-since">Subscribed since Mar 2024 · Renews Mar 2026</div>
+      </div>
+      <div class="sub-right">
+        <span class="badge paid">Paid · $8/mo</span>
+        <button class="btn-manage">Manage</button>
+      </div>
+    </div>
+
+    <p class="section-label">Free Subscriptions</p>
+
+    <div class="sub-card">
+      <img src="https://i.pravatar.cc/52?img=5" alt="Platformer">
+      <div class="sub-info">
+        <div class="sub-name">Platformer</div>
+        <div class="sub-desc">Casey Newton on tech and social media.</div>
+        <div class="sub-since">Subscribed since Oct 2025</div>
+      </div>
+      <div class="sub-right">
+        <span class="badge free">Free</span>
+        <button class="btn-upgrade">Upgrade</button>
+      </div>
+    </div>
+
+    <div class="sub-card">
+      <img src="https://i.pravatar.cc/52?img=44" alt="Noahpinion">
+      <div class="sub-info">
+        <div class="sub-name">Noahpinion</div>
+        <div class="sub-desc">Noah Smith on economics, geopolitics and technology.</div>
+        <div class="sub-since">Subscribed since Sep 2025</div>
+      </div>
+      <div class="sub-right">
+        <span class="badge free">Free</span>
+        <button class="btn-upgrade">Upgrade</button>
+      </div>
+    </div>
+
+    <div class="sub-card">
+      <img src="https://i.pravatar.cc/52?img=55" alt="The Honest Broker">
+      <div class="sub-info">
+        <div class="sub-name">The Honest Broker</div>
+        <div class="sub-desc">Ted Gioia on music, art and the creative life.</div>
+        <div class="sub-since">Subscribed since Nov 2025</div>
+      </div>
+      <div class="sub-right">
+        <span class="badge free">Free</span>
+        <button class="btn-upgrade">Upgrade</button>
+      </div>
+    </div>
+
+  </main>
+</body>
+</html>

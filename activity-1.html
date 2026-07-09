@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Substack - Activity</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Nunito', sans-serif; background-color: #f9f9f7; color: #1a1a1a; display: flex; }
+    .sidebar { width: 220px; position: fixed; top: 0; left: 0; height: 100vh; background-color: #ffffff; border-right: 1px solid #e0e0e0; padding: 20px 15px; display: flex; flex-direction: column; }
+    .sidebar-logo { font-family: 'Lora', serif; font-size: 22px; font-weight: 700; color: #ff6600; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid #e0e0e0; }
+    .logo-dot { display: inline-block; width: 10px; height: 10px; background-color: #ff6600; border-radius: 50%; margin-right: 6px; }
+    .sidebar-nav { list-style: none; flex: 1; }
+    .sidebar-nav li { margin-bottom: 5px; }
+    .sidebar-nav a { display: block; padding: 10px 14px; border-radius: 8px; text-decoration: none; color: #444444; font-size: 15px; font-weight: 600; }
+    .sidebar-nav a:hover { background-color: #f0f0f0; color: #1a1a1a; }
+    .sidebar-nav a.active { background-color: #fff3eb; color: #ff6600; }
+    .notif-badge { display: inline-block; background-color: #ff6600; color: white; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 10px; float: none; }
+    .sidebar-user { display: flex; align-items: center; gap: 10px; padding: 12px; border-top: 1px solid #e0e0e0; border-radius: 8px; text-decoration: none; color: #1a1a1a; }
+    .sidebar-user:hover { background-color: #f0f0f0; }
+    .avatar { width: 36px; height: 36px; background-color: #ff6600; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+    .avatar-name { font-size: 13px; font-weight: 700; }
+    .avatar-handle { font-size: 11px; color: #888888; }
+    .main-content { margin-left: 220px; max-width: 650px; width: 100%; padding: 30px 30px; }
+    .page-title { font-family: 'Lora', serif; font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    .page-subtitle { font-size: 14px; color: #888; margin-bottom: 24px; }
+
+    
+    .notif-item {
+      display: flex;
+      gap: 14px;
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: white;
+      border: 1px solid #e8e8e8;
+      align-items: flex-start;
+    }
+    
+    .notif-item.new-notif {
+      background-color: #fff8f4;
+      border-color: #ffddc9;
+    }
+    .notif-icon {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .notif-icon.like { background-color: #fff0f4; }
+    .notif-icon.comment { background-color: #f0f7ff; }
+    .notif-icon.follow { background-color: #f0fff4; }
+    .notif-icon.restack { background-color: #fff8f0; }
+    .notif-text { flex: 1; font-size: 14px; line-height: 1.5; color: #444; }
+    .notif-text strong { color: #1a1a1a; }
+    .notif-preview {
+      font-size: 13px;
+      color: #888;
+      background: #f5f5f5;
+      border-left: 3px solid #ddd;
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      margin-top: 8px;
+    }
+    .notif-time { font-size: 12px; color: #aaa; display: block; margin-top: 4px; }
+    .new-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ff6600;
+      background: #fff3eb;
+      padding: 2px 8px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-logo"><span class="logo-dot"></span> Substack</div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html">🏠 Home</a></li>
+      <li><a href="explore.html">🔍 Explore</a></li>
+      <li><a href="activity.html" class="active">🔔 Activity <span class="notif-badge">3</span></a></li>
+      <li><a href="chat.html">💬 Chat</a></li>
+      <li><a href="subscriptions.html">📩 Subscriptions</a></li>
+      <li><a href="profile.html">👤 Profile</a></li>
+    </ul>
+    <a href="profile.html" class="sidebar-user">
+      <div class="avatar">JD</div>
+      <div><span class="avatar-name">Jane Doe</span><br><span class="avatar-handle">@janedoe</span></div>
+    </a>
+  </aside>
+
+  <main class="main-content">
+    <h1 class="page-title">Activity</h1>
+    <p class="page-subtitle">Your notifications and recent interactions</p>
+
+    
+    <div class="notif-item new-notif">
+      <div class="notif-icon like">♥️</div>
+      <div class="notif-text">
+        <strong>Noah Smith</strong> and <strong>14 others</strong> liked your comment on The Honest Broker
+        <div class="notif-preview">"This is exactly what I've been thinking about all week..."</div>
+        <span class="notif-time">2 minutes ago</span>
+      </div>
+      <span class="new-label">New</span>
+    </div>
+
+    <div class="notif-item new-notif">
+      <div class="notif-icon comment">💬</div>
+      <div class="notif-text">
+        <strong>Matt Levine</strong> replied to your comment on Money Stuff
+        <div class="notif-preview">"Great point, though I'd push back slightly on the regulatory angle..."</div>
+        <span class="notif-time">1 hour ago</span>
+      </div>
+      <span class="new-label">New</span>
+    </div>
+
+    <div class="notif-item new-notif">
+      <div class="notif-icon follow">👤</div>
+      <div class="notif-text">
+        <strong>Alex Chen</strong> started following you
+        <span class="notif-time">3 hours ago</span>
+      </div>
+      <span class="new-label">New</span>
+    </div>
+
+    
+    <div class="notif-item">
+      <div class="notif-icon restack">🔁</div>
+      <div class="notif-text">
+        <strong>Platformer</strong> restacked your note
+        <div class="notif-preview">"The slow but inevitable consolidation of the creator economy..."</div>
+        <span class="notif-time">Yesterday at 4:30 PM</span>
+      </div>
+    </div>
+
+    <div class="notif-item">
+      <div class="notif-icon like">♥️</div>
+      <div class="notif-text">
+        <strong>32 people</strong> liked your note about AI writing tools
+        <span class="notif-time">Yesterday at 11:00 AM</span>
+      </div>
+    </div>
+
+    <div class="notif-item">
+      <div class="notif-icon follow">👤</div>
+      <div class="notif-text">
+        <strong>Maria Garcia</strong> and <strong>5 others</strong> started following you
+        <span class="notif-time">Mar 5, 2026</span>
+      </div>
+    </div>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Substack - Home</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #f9f9f7;
+      color: #1a1a1a;
+      display: flex;
+    }
+    .sidebar {
+      width: 220px;
+      position: fixed;
+      top: 0;
+      left: 0;
+
+      /* 100vh means 100% of the screen height */
+      height: 100vh;
+
+      background-color: #ffffff;
+
+      /* border on the right side only */
+      border-right: 1px solid #e0e0e0;
+
+      /* padding adds space inside the sidebar */
+      padding: 20px 15px;
+
+      /* flexbox to stack items top to bottom */
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* The Substack logo area at the top of sidebar */
+    .sidebar-logo {
+      font-family: 'Lora', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ff6600;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    /* The orange dot in the logo */
+    .logo-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      background-color: #ff6600;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    /* ================================
+       NAVIGATION LINKS
+    ================================ */
+    .sidebar-nav {
+      /* list-style removes the bullet points from the list */
+      list-style: none;
+      flex: 1;
+    }
+
+    /* Each link item in the sidebar */
+    .sidebar-nav li {
+      margin-bottom: 5px;
+    }
+
+    /* The actual link inside each list item */
+    .sidebar-nav a {
+      display: block;
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #444444;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* When you hover over a link, it gets a light grey background */
+    .sidebar-nav a:hover {
+      background-color: #f0f0f0;
+      color: #1a1a1a;
+    }
+
+    /* The currently active page link looks different */
+    .sidebar-nav a.active {
+      background-color: #fff3eb;
+      color: #ff6600;
+    }
+
+    /* Small red dot showing notifications */
+    .notif-badge {
+      display: inline-block;
+      background-color: #ff6600;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 10px;
+
+      /* float pushes it to the right side */
+      float: none;
+    }
+
+    /* ================================
+       USER PROFILE at bottom of sidebar
+    ================================ */
+    .sidebar-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-top: 1px solid #e0e0e0;
+      border-radius: 8px;
+      text-decoration: none;
+      color: #1a1a1a;
+    }
+
+    .sidebar-user:hover {
+      background-color: #f0f0f0;
+    }
+
+    /* The circle avatar with initials */
+    .avatar {
+      width: 36px;
+      height: 36px;
+      background-color: #ff6600;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+
+      /* flex-shrink stops the circle from squishing */
+      flex-shrink: 0;
+    }
+
+    .avatar-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .avatar-handle {
+      font-size: 11px;
+      color: #888888;
+    }
+
+    /* ================================
+       MAIN CONTENT AREA
+       This is the middle/main section
+    ================================ */
+    .main-content {
+      /* margin-left pushes it away from the fixed sidebar */
+      margin-left: 220px;
+
+      /* max-width stops it getting too wide on big screens */
+      max-width: 650px;
+      width: 100%;
+      padding: 30px 30px;
+      min-height: 100vh;
+    }
+
+    /* ================================
+       PAGE TITLE
+    ================================ */
+    .page-title {
+      font-family: 'Lora', serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #1a1a1a;
+    }
+
+    /* ================================
+       TAB BUTTONS (For you / Following)
+    ================================ */
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid #e0e0e0;
+      margin-bottom: 24px;
+    }
+
+    .tab {
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #888888;
+      background: none;
+      border: none;
+      cursor: pointer;
+
+      /* negative margin so the active border overlaps the tabs border */
+      margin-bottom: -2px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab:hover {
+      color: #1a1a1a;
+    }
+
+    .tab.active {
+      color: #1a1a1a;
+      border-bottom: 2px solid #1a1a1a;
+    }
+
+    /* ================================
+       POST CARDS
+       Each article in the feed
+    ================================ */
+    .post-card {
+      background-color: #ffffff;
+      border: 1px solid #e8e8e8;
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    /* Top row: avatar + publication name + subscribe button */
+    .post-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* Small circular avatar for the publication */
+    .pub-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .pub-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1a1a1a;
+    }
+
+    .pub-time {
+      font-size: 12px;
+      color: #999999;
+    }
+
+    /* Subscribe button pushed to the right with margin-left auto */
+    .btn-subscribe {
+      margin-left: auto;
+      padding: 5px 14px;
+      border: 1.5px solid #cccccc;
+      border-radius: 20px;
+      background: white;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #1a1a1a;
+    }
+
+    .btn-subscribe:hover {
+      background-color: #1a1a1a;
+      color: white;
+      border-color: #1a1a1a;
+    }
+
+    /* When already subscribed, show green style */
+    .btn-subscribe.subscribed {
+      background-color: #f0f0f0;
+      color: #888;
+      border-color: #f0f0f0;
+    }
+
+    /* Middle of the post: title + image side by side */
+    .post-middle {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    /* The text side takes all remaining space */
+    .post-text {
+      flex: 1;
+    }
+
+    .post-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #ff6600;
+      margin-bottom: 6px;
+    }
+
+    .post-title {
+      font-family: 'Lora', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1a1a1a;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .post-title:hover {
+      color: #ff6600;
+    }
+
+    .post-excerpt {
+      font-size: 13px;
+      color: #666666;
+      line-height: 1.6;
+    }
+
+    /* Thumbnail image on the right side of post */
+    .post-image {
+      width: 120px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Small info below the excerpt: date, read time */
+    .post-info {
+      font-size: 12px;
+      color: #999999;
+      margin-top: 8px;
+    }
+
+    /* Bottom row: like, comment, share buttons */
+    .post-actions {
+      display: flex;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .action-btn {
+      padding: 5px 12px;
+      border: none;
+      background: none;
+      border-radius: 20px;
+      font-size: 13px;
+      color: #888888;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .action-btn:hover {
+      background-color: #f5f5f5;
+      color: #1a1a1a;
+    }
+
+    /* Bookmark pushed to the far right */
+    .action-btn.right {
+      margin-left: auto;
+    }
+
+    /* ================================
+       RIGHT SIDEBAR
+    ================================ */
+    .right-sidebar {
+      width: 260px;
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      border-left: 1px solid #e0e0e0;
+      background-color: #ffffff;
+      padding: 30px 18px;
+      overflow-y: auto;
+    }
+
+    .right-sidebar h3 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #aaaaaa;
+      margin-bottom: 14px;
+    }
+
+    /* Each recommended publication */
+    .rec-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .rec-item img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .rec-name {
+      font-size: 13px;
+      font-weight: 700;
+      display: block;
+      color: #1a1a1a;
+    }
+
+    .rec-desc {
+      font-size: 11px;
+      color: #aaaaaa;
+      display: block;
+    }
+
+    .rec-item .btn-subscribe {
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    /* Divider between sections in right sidebar */
+    .divider {
+      border: none;
+      border-top: 1px solid #e8e8e8;
+      margin: 20px 0;
+    }
+
+    /* Trending list */
+    .trending-list {
+      list-style: none;
+    }
+
+    .trending-list li {
+      margin-bottom: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    /* The big grey number before each trending item */
+    .trend-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: #e0e0e0;
+      font-family: 'Lora', serif;
+      min-width: 20px;
+    }
+
+    .trending-list a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a1a;
+      line-height: 1.4;
+    }
+
+    .trending-list a:hover {
+      color: #ff6600;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- =====================
+       LEFT SIDEBAR
+  ===================== -->
+  <aside class="sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <span class="logo-dot"></span> Substack
+    </div>
+
+    <!-- Navigation links -->
+    <!-- ul = unordered list, li = list item -->
+    <ul class="sidebar-nav">
+
+      <li>
+        <a href="index.html" class="active">🏠 Home</a>
+      </li>
+
+      <li>
+        <a href="explore.html">🔍 Explore</a>
+      </li>
+
+      <li>
+        <a href="activity.html">
+          🔔 Activity
+          <span class="notif-badge">3</span>
+        </a>
+      </li>
+
+      <li>
+        <a href="chat.html">💬 Chat</a>
+      </li>
+
+      <li>
+        <a href="subscriptions.html">📩 Subscriptions</a>
+      </li>
+
+      <li>
+        <a href="profile.html">👤 Profile</a>
+      </li>
+
+    </ul>
+
+    <!-- User info at the bottom -->
+    <a href="profile.html" class="sidebar-user">
+      <div class="avatar">JD</div>
+      <div>
+        <span class="avatar-name">Jane Doe</span><br>
+        <span class="avatar-handle">@janedoe</span>
+      </div>
+    </a>
+
+  </aside>
+
+
+  <!-- =====================
+       MAIN CONTENT
+  ===================== -->
+  <main class="main-content">
+
+    <h1 class="page-title">Home</h1>
+
+    <!-- Tab buttons -->
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab(this)">For you</button>
+      <button class="tab" onclick="switchTab(this)">Following</button>
+      <button class="tab" onclick="switchTab(this)">Top posts</button>
+    </div>
+
+    <!-- =====================
+         POST CARD 1
+    ===================== -->
+    <div class="post-card">
+
+      <!-- Top: who posted it -->
+      <div class="post-top">
+        <img class="pub-avatar" src="https://i.pravatar.cc/32?img=11" alt="The Atlantic Daily avatar">
+        <div>
+          <div class="pub-name">The Atlantic Daily</div>
+          <div class="pub-time">2 hours ago</div>
+        </div>
+        <button class="btn-subscribe" onclick="toggleSubscribe(this)">Subscribe</button>
+      </div>
+
+      <!-- Middle: title and image -->
+      <div class="post-middle">
+        <div class="post-text">
+          <div class="post-label">Essay</div>
+          <div class="post-title">The Slow Death of the Open Internet</div>
+          <div class="post-excerpt">
+            For decades, the web promised infinite connection. Now the walled gardens are closing — and most of us walked right in.
+          </div>
+          <div class="post-info">Mar 7, 2026 &nbsp;·&nbsp; 8 min read &nbsp;·&nbsp; 🔓 Free</div>
+        </div>
+        <img class="post-image" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=200&h=140&fit=crop" alt="Article image">
+      </div>
+
+      <!-- Bottom: action buttons -->
+      <div class="post-actions">
+        <button class="action-btn">♡ 248</button>
+        <button class="action-btn">💬 34</button>
+        <button class="action-btn">↗ Share</button>
+        <button class="action-btn right">🔖</button>
+      </div>
+
+    </div>
+
+
+    <!-- =====================
+         POST CARD 2
+    ===================== -->
+    <div class="post-card">
+
+      <div class="post-top">
+        <img class="pub-avatar" src="https://i.pravatar.cc/32?img=22" alt="Money Stuff avatar">
+        <div>
+          <div class="pub-name">Money Stuff</div>
+          <div class="pub-time">5 hours ago</div>
+        </div>
+        <button class="btn-subscribe subscribed" onclick="toggleSubscribe(this)">Subscribed ✓</button>
+      </div>
+
+      <div class="post-middle">
+        <div class="post-text">
+          <div class="post-label" style="color: #888888;">Paid</div>
+          <div class="post-title">Wall Street's Quiet AI Revolution</div>
+          <div class="post-excerpt">
+            Banks are using AI to automate everything from loan approvals to trading. The results are impressive. The concerns are mounting.
+          </div>
+          <div class="post-info">Mar 7, 2026 &nbsp;·&nbsp; 12 min read &nbsp;·&nbsp; 🔒 Paid</div>
+        </div>
+        <img class="post-image" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=200&h=140&fit=crop" alt="Article image">
+      </div>
+
+      <div class="post-actions">
+        <button class="action-btn">♡ 512</button>
+        <button class="action-btn">💬 89</button>
+        <button class="action-btn">↗ Share</button>
+        <button class="action-btn right">🔖</button>
+      </div>
+
+    </div>
+
+
+    <!-- =====================
+         POST CARD 3 (no image)
+    ===================== -->
+    <div class="post-card">
+
+      <div class="post-top">
+        <img class="pub-avatar" src="https://i.pravatar.cc/32?img=5" alt="Platformer avatar">
+        <div>
+          <div class="pub-name">Platformer</div>
+          <div class="pub-time">Yesterday</div>
+        </div>
+        <button class="btn-subscribe" onclick="toggleSubscribe(this)">Subscribe</button>
+      </div>
+
+      <!-- No image this time, full width text -->
+      <div class="post-middle">
+        <div class="post-text" style="width: 100%;">
+          <div class="post-title">Elon Musk's X Is Losing Ground to Newer Rivals</div>
+          <div class="post-excerpt">
+            Bluesky crossed 30 million users. Threads is at 300 million. And X? The numbers tell a complicated story about what happens when you break something that worked.
+          </div>
+          <div class="post-info">Mar 6, 2026 &nbsp;·&nbsp; 6 min read &nbsp;·&nbsp; 🔓 Free</div>
+        </div>
+      </div>
+
+      <div class="post-actions">
+        <button class="action-btn">♡ 1,200</button>
+        <button class="action-btn">💬 143</button>
+        <button class="action-btn">↗ Share</button>
+        <button class="action-btn right">🔖</button>
+      </div>
+
+    </div>
+
+
+    <!-- =====================
+         POST CARD 4
+    ===================== -->
+    <div class="post-card">
+
+      <div class="post-top">
+        <img class="pub-avatar" src="https://i.pravatar.cc/32?img=31" alt="Letters avatar">
+        <div>
+          <div class="pub-name">Letters from an American</div>
+          <div class="pub-time">1 day ago</div>
+        </div>
+        <button class="btn-subscribe subscribed" onclick="toggleSubscribe(this)">Subscribed ✓</button>
+      </div>
+
+      <div class="post-middle">
+        <div class="post-text">
+          <div class="post-title">The Politics of Infrastructure and Why It Matters Now</div>
+          <div class="post-excerpt">
+            Roads, bridges, water systems — America's neglected infrastructure is finally getting attention. But the fight over funding reveals deep divisions.
+          </div>
+          <div class="post-info">Mar 6, 2026 &nbsp;·&nbsp; 10 min read &nbsp;·&nbsp; 🔓 Free</div>
+        </div>
+        <img class="post-image" src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=200&h=140&fit=crop" alt="Article image">
+      </div>
+
+      <div class="post-actions">
+        <button class="action-btn">♡ 893</button>
+        <button class="action-btn">💬 67</button>
+        <button class="action-btn">↗ Share</button>
+        <button class="action-btn right">🔖</button>
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <!-- =====================
+       RIGHT SIDEBAR
+  ===================== -->
+  <aside class="right-sidebar">
+
+    <h3>Recommended for you</h3>
+
+    <div class="rec-item">
+      <img src="https://i.pravatar.cc/38?img=44" alt="Noahpinion">
+      <div>
+        <span class="rec-name">Noahpinion</span>
+        <span class="rec-desc">Economics & big ideas</span>
+      </div>
+      <button class="btn-subscribe" onclick="toggleSubscribe(this)">Subscribe</button>
+    </div>
+
+    <div class="rec-item">
+      <img src="https://i.pravatar.cc/38?img=55" alt="The Honest Broker">
+      <div>
+        <span class="rec-name">The Honest Broker</span>
+        <span class="rec-desc">Music & culture</span>
+      </div>
+      <button class="btn-subscribe" onclick="toggleSubscribe(this)">Subscribe</button>
+    </div>
+
+    <div class="rec-item">
+      <img src="https://i.pravatar.cc/38?img=66" alt="Popular Information">
+      <div>
+        <span class="rec-name">Popular Information</span>
+        <span class="rec-desc">Accountability journalism</span>
+      </div>
+      <button class="btn-subscribe" onclick="toggleSubscribe(this)">Subscribe</button>
+    </div>
+
+    <hr class="divider">
+
+    <h3>Trending today</h3>
+
+    <ul class="trending-list">
+      <li>
+        <span class="trend-num">1</span>
+        <a href="#">AI and the future of writing</a>
+      </li>
+      <li>
+        <span class="trend-num">2</span>
+        <a href="#">Climate policy in 2026</a>
+      </li>
+      <li>
+        <span class="trend-num">3</span>
+        <a href="#">The housing market explained</a>
+      </li>
+      <li>
+        <span class="trend-num">4</span>
+        <a href="#">Mental health and social media</a>
+      </li>
+      <li>
+        <span class="trend-num">5</span>
+        <a href="#">Tech layoffs: what happens next</a>
+      </li>
+    </ul>
+
+  </aside>
+
+
+  <!-- =====================
+       JAVASCRIPT
+       Small bits of interactivity
+  ===================== -->
+  <script>
+
+    // This function runs when you click a tab button
+    // It removes "active" from all tabs, then adds it to the one you clicked
+    function switchTab(clickedTab) {
+      // Get all elements with class "tab"
+      var allTabs = document.querySelectorAll('.tab');
+
+      // Loop through each tab and remove the active class
+      allTabs.forEach(function(tab) {
+        tab.classList.remove('active');
+      });
+
+      // Add active to the one that was clicked
+      clickedTab.classList.add('active');
+    }
+
+
+    // This function handles the Subscribe / Unsubscribe button
+    function toggleSubscribe(button) {
+      if (button.classList.contains('subscribed')) {
+        // If already subscribed, unsubscribe
+        button.classList.remove('subscribed');
+        button.textContent = 'Subscribe';
+      } else {
+        // If not subscribed, subscribe
+        button.classList.add('subscribed');
+        button.textContent = 'Subscribed ✓';
+      }
+    }
+
+  </script>
+
+</body>
+</html>
